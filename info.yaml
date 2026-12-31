@@ -1,0 +1,67 @@
+# Tiny Tapeout project information
+project:
+  title:        "Murphy: a protocol engine that makes mistakes on purpose"      # Project title
+  author:       "Sami Maitah"      # Your name
+  discord:      ""      # Your discord username, for communication and automatically assigning you a Tapeout role (optional)
+  description:  "Programmable engine for UART, SPI, I2C and more, with exact fault injection to test if a device survives"      # One line description of what your project does
+  language:     "Verilog" # other examples include SystemVerilog, Amaranth, VHDL, etc
+  clock_hz:     50000000       # Clock frequency in Hz (or 0 if not applicable)
+
+  # How many tiles your design occupies? A single tile is about 202x155 uM.
+  tiles: "8x4"          # Valid values: 1x1, 1x2, 2x2, 3x2, 4x2, 6x2, 8x2, 3x4, 4x4, 5x4, 6x4 or 8x4
+
+  # Your top module name must start with "tt_um_". Make it unique by including your github username:
+  top_module:  "tt_um_sami1337_murphy"
+
+  # List your project's source files here.
+  # Source files must be in ./src and you must list each source file separately, one per line.
+  # Don't forget to also update `PROJECT_SOURCES` in test/Makefile.
+  source_files:
+    - "project.v"
+    - "host_port.v"
+    - "pads.v"
+    - "lane.v"
+    - "engine.v"
+    - "prog_mem.v"
+    - "fifo.v"
+    - "ticker.v"
+    - "trap_unit.v"
+    - "fault_unit.v"
+    - "fault_slot.v"
+    - "pin_map.v"
+
+# The pinout of your project. Leave unused pins blank. DO NOT delete or add any pins.
+# This section is for the datasheet/website. Use descriptive names (e.g., RX, TX, MOSI, SCL, SEG_A, etc.).
+pinout:
+  # Inputs
+  ui[0]: "host CS (active low)"
+  ui[1]: "host SCK"
+  ui[2]: "host MOSI"
+  ui[3]: "program input 11 (UART RX)"
+  ui[4]: "program input 12"
+  ui[5]: "program input 13"
+  ui[6]: "program input 14"
+  ui[7]: "program input 15"
+
+  # Outputs
+  uo[0]: "host MISO"
+  uo[1]: "MARK (a fault is made now)"
+  uo[2]: "IRQ (a word or a warning waits)"
+  uo[3]: "program output 11"
+  uo[4]: "program output 12 (UART TX)"
+  uo[5]: "program output 13 (WS2812)"
+  uo[6]: "program output 14"
+  uo[7]: "program output 15"
+
+  # Bidirectional pins
+  uio[0]: "program pin 0 (SPI CS)"
+  uio[1]: "program pin 1 (SPI MOSI)"
+  uio[2]: "program pin 2 (SPI MISO)"
+  uio[3]: "program pin 3 (SPI SCK)"
+  uio[4]: "program pin 4 (CAN, PS/2 data)"
+  uio[5]: "program pin 5 (1-Wire, PS/2 clock)"
+  uio[6]: "program pin 6 (I2C SCL)"
+  uio[7]: "program pin 7 (I2C SDA)"
+
+# Do not change!
+yaml_version: 6

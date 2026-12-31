@@ -1,0 +1,54 @@
+# Seven proofs for Murphy. Run them all with:  make   (in this folder)
+# "prove" means: true for ever, for all inputs, not only for the first clocks.
+
+[tasks]
+idle
+stretch
+pins
+queue
+same
+frozen
+door
+
+[options]
+mode prove
+depth 4
+
+[engines]
+smtbmc boolector
+
+[script]
+idle:    read -formal idle.v fault_unit.v fault_slot.v
+idle:    prep -top idle -flatten
+stretch: read -formal stretch.v fault_unit.v fault_slot.v
+stretch: prep -top stretch -flatten
+pins:    read -formal pins.v pads.v
+pins:    prep -top pins -flatten
+queue:   read -formal queue.v fifo.v
+queue:   prep -top queue -flatten
+same:    read -formal same.v any_program.v lane.v engine.v fifo.v ticker.v trap_unit.v fault_unit.v fault_slot.v pin_map.v
+same:    prep -top same -flatten
+frozen:  read -formal frozen.v any_program.v lane.v engine.v fifo.v ticker.v trap_unit.v fault_unit.v fault_slot.v pin_map.v
+frozen:  prep -top frozen -flatten
+door:    read -formal door.v host_port.v fifo.v
+door:    prep -top door -flatten
+
+[files]
+idle.v
+stretch.v
+pins.v
+queue.v
+same.v
+frozen.v
+door.v
+any_program.v
+../src/lane.v
+../src/engine.v
+../src/fifo.v
+../src/ticker.v
+../src/trap_unit.v
+../src/fault_unit.v
+../src/fault_slot.v
+../src/pin_map.v
+../src/pads.v
+../src/host_port.v
