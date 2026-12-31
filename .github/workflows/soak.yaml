@@ -1,0 +1,30 @@
+name: soak
+# Many runs with new random numbers. Start it by hand on the Actions page.
+on: workflow_dispatch
+jobs:
+  soak:
+    runs-on: ubuntu-26.04
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v7
+
+      - name: Install iverilog
+        run: sudo apt-get update && sudo apt-get install -y iverilog
+
+      - name: Setup python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+
+      - name: Install Python packages
+        run: pip install -r test/requirements.txt
+
+      - name: Ten runs with new random numbers
+        run: make -C test soak
+
+      - name: Keep the log if there was a problem
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: soak-log
+          path: test/soak.log
